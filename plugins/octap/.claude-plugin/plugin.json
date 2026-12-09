@@ -1,0 +1,22 @@
+{
+  "name": "octap",
+  "displayName": "OctaP",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to OctaP (mcp.octap.biz) with OctaP's rules: integration debugging, vouchers and campaigns, owner reports, and a confirmation before every change.",
+  "author": {
+    "name": "OctaPointees",
+    "url": "https://github.com/OctaPointees"
+  },
+  "homepage": "https://github.com/OctaPointees/octap-claude-plugin",
+  "repository": "https://github.com/OctaPointees/octap-claude-plugin",
+  "license": "MIT",
+  "keywords": ["loyalty", "points", "vouchers", "mcp", "octap"],
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "OctaP MCP server",
+      "description": "The OctaP MCP endpoint. Keep the default unless you run your own (for example http://localhost:4100/mcp).",
+      "default": "https://mcp.octap.biz/mcp"
+    }
+  }
+}

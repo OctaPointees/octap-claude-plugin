@@ -1,0 +1,17 @@
+{
+  "name": "octap",
+  "owner": {
+    "name": "OctaPointees",
+    "url": "https://github.com/OctaPointees"
+  },
+  "description": "OctaP loyalty for Claude Code: debug your integration, manage vouchers and campaigns, and report on your program, through the OctaP MCP server.",
+  "plugins": [
+    {
+      "name": "octap",
+      "source": "./plugins/octap",
+      "description": "Connects Claude Code to OctaP (mcp.octap.biz) with OctaP's rules: integration debugging, vouchers and campaigns, owner reports, and a confirmation before every change.",
+      "category": "development",
+      "tags": ["loyalty", "mcp", "octap"]
+    }
+  ]
+}
