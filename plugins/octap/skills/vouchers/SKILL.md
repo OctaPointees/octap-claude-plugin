@@ -24,8 +24,6 @@ activate it once they confirmed it, because activation needs the voucher to exis
 - `title`: what customers see. `code`: unique in the organization, letters, digits, `-` and `_`. Without codes
   from the user, choose short ones (G20K-001, G20K-002, … for a batch).
 - `pointsCost`: points a member spends to claim it; 0 makes it free.
-- `discountType`: `PERCENTAGE` (`discountValue` "10" = 10% off), `FIXED_AMOUNT` (`discountValue` "50000" =
-  50,000 VND off) or `FREE_ITEM` (no value; say the item in the title).
 - `totalSupply`: how many can be issued in all (none = no limit). `perMemberLimit`: how many one member may
   hold; used vouchers count, cancelled ones don't.
 - `startsAt` / `expiresAt`: ISO 8601 with the organization's offset (from `get_connection`, e.g. `+07:00`).
@@ -34,10 +32,25 @@ activate it once they confirmed it, because activation needs the voucher to exis
 
 Ask for anything you can't tell (a price, a date, a code) rather than guessing.
 
-## What only the console does
-These tools set the discount kinds above. The console's form also has a minimum order, a maximum discount, Buy
-X get Y, free delivery, a special price and custom rewards: for those, tell the user to create it in the
-console and give the **Vouchers page** link from the results.
+## The offer: pick the kind
+| The user wants | Set | Extra fields |
+| --- | --- | --- |
+| "20% off, up to 50k" | `discountType: PERCENTAGE`, `discountValue: "20"` | `maxDiscountVnd: 50000` |
+| "50k off orders from 300k" | `discountType: FIXED_AMOUNT`, `discountValue: "50000"` | `minOrderVnd: 300000` |
+| "A free drink" | `discountType: FREE_ITEM` | `item: "Any drink, size M"` |
+| "Buy 2 get 1 milk tea" | `kind: BUY_X_GET_Y` (no discountType) | `item`, `buyQuantity: 2`, `getQuantity: 1` |
+| "Free delivery up to 20k" | `kind: FREE_SHIPPING` (no discountType) | `maxDiscountVnd: 20000` |
+| "Combo for 99k" | `kind: FIXED_PRICE` (no discountType) | `item: "Burger and drink"`, `priceVnd: 99000` |
+| A gift or experience | `kind: CUSTOM` (no discountType) | `benefit: "A private tasting for two"` |
+
+Any kind may also take `minOrderVnd` and `appliesTo` (e.g. "Drinks only"). OctaP builds the same terms the
+console's form writes and refuses a field that doesn't apply to the kind: read its message, fix the input,
+and prepare again. OctaP checks that a voucher is valid, the member's, and used once; the store applies the
+offer at checkout, so a store applies only the terms it supports (a store that takes money-off vouchers only
+can't use the other kinds), so say so when it matters.
+
+A draft's offer can change with `update_voucher`; a discount (`discountType`) can't become one of the four
+kinds without one: create a new voucher instead.
 
 ## What happens after
 - Activating publishes the voucher's terms on-chain (`publishStatus` PUBLISHING → PUBLISHED). It is live only
