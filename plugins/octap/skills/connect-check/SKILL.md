@@ -14,8 +14,8 @@ description: Check which OctaP organization and role this Claude Code session is
 3. If it cannot make changes and the user wants to, explain: changes are allowed only when the user ticks
    **Also allow it to make changes** on OctaP's sign-in page. They sign in again from `/mcp` to tick it. Every
    change is still prepared first and made only after they confirm it.
-4. If the result ends with OctaP console links, give the user the link to **Connected MCP apps**: that page
-   lists this connection and signs it out.
+4. If the result carries `consoleLinks`, give the user the link to **Connected MCP apps**: that page lists
+   this connection and signs it out.
 
 Notes:
 - One connection reaches one organization. To work on another, sign out from `/mcp` and sign in again,

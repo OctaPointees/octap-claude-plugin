@@ -12,8 +12,8 @@ agrees. Request: $ARGUMENTS
 | The user asks for | Tool | Notes |
 | --- | --- | --- |
 | One voucher, even "a voucher with a quantity of 20" ("số lượng 20 cái") | `create_voucher` | One voucher with `totalSupply: 20` |
-| "Create 30 vouchers" / "30 codes" | `import_vouchers` | 30 separate vouchers in one draft batch (up to 100 per batch) |
-| Go live | `activate_voucher` / `activate_voucher_batch` | A separate step after the draft is confirmed. Do it only when the user asks |
+| "Create 30 vouchers" / "30 codes" / "5 voucher … mã X" | `import_vouchers` | 30 separate vouchers in one draft batch (up to 100 per batch). A number of vouchers is always a batch, even when the user gives one code: use it as the prefix (X-001, X-002, …) and say so in the summary |
+| Go live | `activate_voucher` / `activate_voucher_batch` | A separate step after the draft is confirmed. Do it only when the user asks. A Business Developer reads `get_organization` first: when `voucherApprovalRequired` is true, use `submit_voucher` instead (an Owner approves it) |
 | Bonus points for a period ("double points at Tet") | `create_campaign` | Draft first; an Owner activates it (`activate_campaign`) |
 | A promotion with a money budget | `preview_voucher_plan` first | Fix every error it returns; then `create_voucher` once the user asks |
 
@@ -26,9 +26,10 @@ activate it once they confirmed it, because activation needs the voucher to exis
 - `pointsCost`: points a member spends to claim it; 0 makes it free.
 - `totalSupply`: how many can be issued in all (none = no limit). `perMemberLimit`: how many one member may
   hold; used vouchers count, cancelled ones don't.
-- `startsAt` / `expiresAt`: ISO 8601 with the organization's offset (from `get_connection`, e.g. `+07:00`).
-  `expiresAt` is when claims close and must leave at least 24 hours of use after activation.
-  `validForDays`: each member's voucher lasts that many days after they get it.
+- `startsAt` / `expiresAt`: optional, ISO 8601 with the organization's offset (from `get_connection`, e.g.
+  `+07:00`). Without `expiresAt` the voucher has no end; don't push the user to set one. When set, it is when
+  claims close and must leave at least 24 hours of use after activation. `validForDays`: each member's voucher
+  lasts that many days after they get it.
 
 Ask for anything you can't tell (a price, a date, a code) rather than guessing.
 

@@ -19,8 +19,8 @@ change and returns a `summary` and a `confirmationId`; `confirm_change` makes it
 5. **Link it.** Give the user the OctaP console link for what changed.
 
 Rules:
-- Count what the user counts: "30 vouchers" is 30 vouchers (`import_vouchers`), "a voucher with a quantity of
-  20" is one voucher with `totalSupply: 20`.
+- Count what the user counts: "30 vouchers" is 30 vouchers (`import_vouchers`, one code becomes the prefix of
+  30 codes), "a voucher with a quantity of 20" is one voucher with `totalSupply: 20`.
 - One change at a time when one depends on another: a voucher must be confirmed before it can be activated.
 - If a tool is refused (403) or the sign-in expired, say so; don't retry blindly. A Business Developer can't do
   an Owner's change; say who can.
