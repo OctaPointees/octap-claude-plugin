@@ -31,8 +31,9 @@ the console: within the approved cap it applies at once; a higher cap waits for 
 earn the budget can't cover is refused (422) and the order stays paid.
 
 ## Privacy
-These results can include customers' names, emails and phone numbers. Show contact details only when the user
-asks for that member; in reports, use names or counts.
+OctaP never shows you customers' or staff emails and phone numbers: they read `[hidden]`. You can still find
+a customer by email or phone with `find_member`. If the user asks for a contact, say you don't see contact
+details and give them the member's console link, where they can see it.
 
 Give the OctaP console links the results carry (Insights, Members, Vouchers, Campaigns) for anything the user
 may want to open.

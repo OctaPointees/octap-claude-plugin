@@ -27,7 +27,7 @@ thêm luật của OctaP để AI làm đúng hơn:
   động. Sau khi thay đổi, AI được nhắc đọc lại trước khi nói "xong".
 - **Link về console:** câu trả lời có link mở đúng trang trên console (thành viên, voucher, batch, campaign,
   request log…), khi MCP server có cấu hình console.
-- **Quyền riêng tư:** xem mục [Privacy](#privacy) bên dưới.
+- **Quyền riêng tư:** AI không bao giờ thấy email/SĐT của khách (hiện `[hidden]`), vẫn tìm khách theo email/SĐT được; muốn xem thì mở khách đó trên console. Xem mục [Privacy](#privacy).
 
 ---
 
@@ -85,8 +85,9 @@ Claude follow them well.
 
 The plugin holds no data and no secrets. It points Claude Code at the OctaP MCP server, and you sign in with
 your own OctaP console account. Tool results go to the model your Claude Code uses, under your Anthropic
-account's terms, and may include what your role can see on the console, such as customers' names, emails and
-phone numbers. Every tool call is recorded by OctaP (who, which tool, the outcome) for your organization's
+account's terms. OctaP never sends that model a customer's or staff member's email or phone number: they read
+`[hidden]`, and you open the member in the console to see them. Claude can still find a customer by email or
+phone. Every tool call is recorded by OctaP (who, which tool, the outcome) for your organization's
 Owner, on the console's **Connected MCP apps** page, where any connection can be signed out.
 
 ## Requirements
