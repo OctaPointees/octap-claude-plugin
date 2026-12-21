@@ -18,7 +18,8 @@ thêm luật của OctaP để AI làm đúng hơn:
   sửa dữ liệu thì tick **Also allow it to make changes** lúc đăng nhập.
 - **Skill** (AI tự dùng khi hợp, hoặc bạn gõ lệnh):
   - `/octap:connect-check`: đang kết nối tổ chức nào, vai trò gì, có được thay đổi không.
-  - `/octap:debug-integration`: vì sao API hoặc webhook lỗi, đọc request log thật, sửa ngay trong code.
+  - `/octap:debug-integration`: vì sao API, đăng nhập của khách hoặc webhook lỗi, đọc dữ liệu thật của OctaP,
+    sửa ngay trong code.
   - `/octap:vouchers`: tạo voucher, batch, campaign đúng luật ("30 voucher" là batch, "số lượng 20" là một
     voucher).
   - `/octap:owner-report`: báo cáo chương trình cho Owner (điểm, thành viên, voucher, ngân sách).
@@ -57,7 +58,7 @@ tools aren't offered twice.
 | --- | --- | --- |
 | MCP server | `plugin:octap:octap` | OctaP's tools: members, vouchers, batches, campaigns, insights, request log, API keys, webhooks, docs; write tools when allowed |
 | Skill | `/octap:connect-check` | Which organization and role you're connected as, and whether changes are allowed |
-| Skill | `/octap:debug-integration` | Why API calls or webhooks fail, from the real request log; proposes the fix in your code |
+| Skill | `/octap:debug-integration` | Why API calls, customer sign-in or webhooks fail, from what OctaP actually holds; proposes the fix in your code |
 | Skill | `/octap:vouchers` | Vouchers, batches and campaigns with OctaP's rules |
 | Skill | `/octap:owner-report` | How the program is doing, budget, members slipping away, what to do next |
 | Skill | `safe-changes` | The rules every change follows: prepare, show the summary, confirm on a clear yes, read it again |
