@@ -1,7 +1,7 @@
 {
   "name": "octap",
   "displayName": "OctaP",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects Claude Code to OctaP (mcp.octap.biz) with OctaP's rules: integration debugging, vouchers and campaigns, owner reports, and a confirmation before every change.",
   "author": {
     "name": "OctaPointees",
